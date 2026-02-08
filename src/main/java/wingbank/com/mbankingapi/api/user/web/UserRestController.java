@@ -5,6 +5,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import wingbank.com.mbankingapi.api.authority.web.UpdateUserDto;
 import wingbank.com.mbankingapi.api.user.UserService;
@@ -57,15 +58,14 @@ public class UserRestController {
     }
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @DeleteMapping("/{uuid}")
+    @PreAuthorize("hasAnyRole('admin', 'super_admin')")
     public void deleteByUuid(@PathVariable String uuid){
         userService.deleteByUuid(uuid);
     }
-
     @PutMapping("/{uuid}/disable")
     public void disableByUuid(@PathVariable String uuid){
         userService.disableByUuid(uuid);
     }
-
     @PutMapping("/{uuid}")
     public BaseApi<?> updateByUuid(@PathVariable String uuid, @Valid @RequestBody UpdateUserDto updateUserDto){
         UserDto updatedUser = userService.updateByUuid(uuid, updateUserDto);
