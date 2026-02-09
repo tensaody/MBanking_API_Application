@@ -1,21 +1,7 @@
 package wingbank.com.mbankingapi.security.authService;
 
-import jakarta.ws.rs.core.Response;
 import lombok.RequiredArgsConstructor;
-import org.apache.http.HttpStatus;
-import org.keycloak.admin.client.Keycloak;
-import org.keycloak.representations.idm.CredentialRepresentation;
-import org.keycloak.representations.idm.UserRepresentation;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import wingbank.com.mbankingapi.api.user.User;
-import wingbank.com.mbankingapi.api.user.UserRepository;
-import wingbank.com.mbankingapi.api.user.web.CreateUserDto;
-import wingbank.com.mbankingapi.api.user.web.UserDto;
-import wingbank.com.mbankingapi.api.user.web.UserMapper;
-import wingbank.com.mbankingapi.security.keycloak.KeycloakConfigure;
-
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor

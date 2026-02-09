@@ -1,22 +1,14 @@
 package wingbank.com.mbankingapi.init;
 
 
-import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
-import wingbank.com.mbankingapi.api.accounttype.AccountType;
-import wingbank.com.mbankingapi.api.authority.Authority;
 import wingbank.com.mbankingapi.api.authority.AuthorityRepository;
-import wingbank.com.mbankingapi.api.authority.Role;
 import wingbank.com.mbankingapi.api.authority.RoleRepository;
 import wingbank.com.mbankingapi.api.authority.web.AccountTypeRepositoryyyyy;
-import wingbank.com.mbankingapi.api.user.User;
-import wingbank.com.mbankingapi.api.user.UserRepository;
-import wingbank.com.mbankingapi.api.user.UserRole;
-import wingbank.com.mbankingapi.api.user.UserRoleRepository;
+import wingbank.com.mbankingapi.api.user.repository.UserRepository;
+import wingbank.com.mbankingapi.api.user.repository.UserRoleRepository;
 
-import java.util.List;
-import java.util.UUID;
 @Component
 @RequiredArgsConstructor
 public class DataInitialization {

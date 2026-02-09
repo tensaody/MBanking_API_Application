@@ -11,10 +11,9 @@ import wingbank.com.mbankingapi.api.transaction.dto.TransactionResponseDto;
 import wingbank.com.mbankingapi.api.transaction.dto.TransactionUpdateDto;
 import wingbank.com.mbankingapi.api.transaction.mapper.TransactionMapStruct;
 import wingbank.com.mbankingapi.api.transaction.repository.TransactionRepository;
-import wingbank.com.mbankingapi.api.user.UserRepository;
+import wingbank.com.mbankingapi.api.user.repository.UserRepository;
 import wingbank.com.mbankingapi.exception.TransactionExceptions;
 
-import java.math.BigDecimal;
 import java.util.*;
 import java.util.stream.Collectors;
 

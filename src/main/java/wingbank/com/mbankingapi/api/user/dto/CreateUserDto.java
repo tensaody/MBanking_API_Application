@@ -1,11 +1,8 @@
-package wingbank.com.mbankingapi.api.user.web;
+package wingbank.com.mbankingapi.api.user.dto;
 
 
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
-import org.springframework.web.bind.annotation.RestControllerAdvice;
+import jakarta.validation.constraints.*;
+import lombok.Builder;
 
 import java.util.List;
 
@@ -18,7 +15,9 @@ public record CreateUserDto(
         String gender,
         @NotBlank @Email
         String email,
-        @NotBlank @Size(min = 8, max = 25)
+        //@NotBlank @Size(min = 8, max = 25)
+        @Pattern(regexp = "^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=])(?=\\S+$).{8,}$",
+                message = "Password must be at least 8 characters")
         String password,
         @NotBlank
         String phoneNumber,

@@ -1,4 +1,4 @@
-package wingbank.com.mbankingapi.api.user.web;
+package wingbank.com.mbankingapi.api.user.controller;
 
 
 import jakarta.validation.Valid;
@@ -7,8 +7,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-import wingbank.com.mbankingapi.api.authority.web.UpdateUserDto;
-import wingbank.com.mbankingapi.api.user.UserService;
+import wingbank.com.mbankingapi.api.user.dto.UpdateUserDto;
+import wingbank.com.mbankingapi.api.user.service.UserService;
+import wingbank.com.mbankingapi.api.user.dto.CreateUserDto;
+import wingbank.com.mbankingapi.api.user.dto.UserDto;
 import wingbank.com.mbankingapi.basic.BaseApi;
 
 import java.time.LocalDateTime;

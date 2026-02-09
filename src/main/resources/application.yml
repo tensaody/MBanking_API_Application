@@ -2,18 +2,19 @@
 server:
     port: 9090
 spring:
-  #security:
+  security:
     #user:
-      #password: 1234
-    #oauth2:
-      #client:
-        #provider:
-          #keycloak:
-            #jwk-set-uri: http://localhost:8080/realms/springboot/protocol/openid-connect/certs
-      #resourceserver:
-        #jwt:
-          #issuer-uri: http://localhost:8080/realms/springboot
-      #name: saodyrupp
+      #password: 123
+      #name: rupp
+    oauth2:
+      client:
+        provider:
+          keycloak:
+            jwk-set-uri: http://localhost:8080/realms/springboot/protocol/openid-connect/certs
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/springboot
+
 
   application:
     name: mbanking-api

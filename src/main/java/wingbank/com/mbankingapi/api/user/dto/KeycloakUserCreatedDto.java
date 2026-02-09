@@ -1,4 +1,4 @@
-package wingbank.com.mbankingapi.api.user.web;
+package wingbank.com.mbankingapi.api.user.dto;
 
 public record KeycloakUserCreatedDto(
         String firstName,
