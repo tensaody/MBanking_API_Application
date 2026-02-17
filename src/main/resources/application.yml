@@ -2,17 +2,23 @@
 server:
     port: 9090
 spring:
-    application:
-        name: mbanking-api
-    datasource:
-        url: jdbc:postgresql://localhost:5433/accounts
-        username: postgres
-        password: spring5487
-        driver-class-name: org.postgresql.Driver
-    jpa:
-        show-sql: true
-        hibernate:
-            ddl-auto: create
+  application:
+    name: mbanking-api
+  datasource:
+    url: jdbc:postgresql://localhost:5433/accounts
+    username: postgres
+    password: spring5487
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: create
+
+encryption:
+  secret:
+    key: 'MySecretKey12345MySecretKey12345'
+
+# Jackson configuration for Java 8 date/time
 
 #    main:
 #        allow-bean-definition-overriding: true

@@ -1,7 +1,5 @@
 package wingbank.com.mbankingapi.api.accounts.service;
 
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import wingbank.com.mbankingapi.api.accounts.dto.CreateAccountDto;
 import wingbank.com.mbankingapi.api.accounts.dto.ResponseAccountDto;
 import wingbank.com.mbankingapi.api.accounts.dto.UpdateAccountDto;

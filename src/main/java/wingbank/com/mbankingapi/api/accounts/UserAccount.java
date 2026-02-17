@@ -28,9 +28,9 @@ public class UserAccount {
     private Integer id;
     private String uuid;
     @CreationTimestamp
-    private Date createdAt;
+    private LocalDateTime createdAt;
     @UpdateTimestamp
-    private Date updatedAt;
+    private LocalDateTime updatedAt;
     private Boolean isDisabled;
     @ManyToOne(fetch = FetchType.LAZY)
     private User user;

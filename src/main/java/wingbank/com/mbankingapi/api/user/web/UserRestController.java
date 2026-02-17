@@ -6,6 +6,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import wingbank.com.mbankingapi.annotation.DecryptRequest;
+import wingbank.com.mbankingapi.annotation.EncryptResponse;
 import wingbank.com.mbankingapi.api.authority.web.UpdateUserDto;
 import wingbank.com.mbankingapi.api.user.UserService;
 import wingbank.com.mbankingapi.basic.BaseApi;
@@ -21,6 +23,7 @@ public class UserRestController {
     private final UserService userService;
 
     @GetMapping
+    @EncryptResponse
     public BaseApi<?> findAll() {
         var userDto = userService.findAll();
         //Iterable<UserDto> userDto = userService.findAll();
@@ -33,6 +36,8 @@ public class UserRestController {
                 .build();
     }
     @PostMapping
+    @DecryptRequest
+    @EncryptResponse
     public BaseApi<?> createNew(@Valid @RequestBody CreateUserDto createUserDto) {
         UserDto newUser = userService.createNew(createUserDto);
         return BaseApi.builder()

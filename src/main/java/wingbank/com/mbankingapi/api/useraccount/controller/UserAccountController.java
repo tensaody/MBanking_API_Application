@@ -5,7 +5,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-import wingbank.com.mbankingapi.api.accounts.dto.CreateAccountDto;
+import wingbank.com.mbankingapi.annotation.EncryptResponse;
 import wingbank.com.mbankingapi.api.useraccount.dto.UserAccountCreateDtos;
 import wingbank.com.mbankingapi.api.useraccount.service.UserAccountService;
 import wingbank.com.mbankingapi.basic.BaseApi;
@@ -28,7 +28,9 @@ public class UserAccountController {
                 .build();
     }
     @GetMapping()
-    public BaseApi<?> getAllUserAccounts(){
+    @EncryptResponse
+    public BaseApi<?>
+    getAllUserAccounts(){
         return BaseApi.builder()
                 .isSuccess(true)
                 .code(HttpStatus.OK.value())

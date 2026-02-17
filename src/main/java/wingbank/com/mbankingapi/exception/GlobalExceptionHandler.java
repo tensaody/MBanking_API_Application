@@ -6,8 +6,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import java.time.Instant;
-import java.util.Date;
+import java.time.LocalDateTime;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -16,7 +15,7 @@ public class GlobalExceptionHandler {
         ApiErrorException apiErrorResponse
                 = ApiErrorException.builder()
                 .status(HttpStatus.NOT_FOUND.toString())
-                .timeStamp(Date.from(Instant.now()))
+                .timeStamp(LocalDateTime.now())
                 .errorMessage(exception.getMessage())
                 .build();
         return ResponseEntity
@@ -28,7 +27,7 @@ public class GlobalExceptionHandler {
         ApiErrorException apiErrorResponse
                 = ApiErrorException.builder()
                 .status(HttpStatus.NOT_FOUND.toString())
-                .timeStamp(Date.from(Instant.now()))
+                .timeStamp(LocalDateTime.now())
                 .errorMessage(exception.getMessage())
                 .build();
         return ResponseEntity
@@ -40,7 +39,7 @@ public class GlobalExceptionHandler {
         ApiErrorException apiErrorResponse
                 = ApiErrorException.builder()
                 .status(HttpStatus.NOT_FOUND.toString())
-                .timeStamp(Date.from(Instant.now()))
+                .timeStamp(LocalDateTime.now())
                 .errorMessage(exception.getMessage())
                 .build();
         return ResponseEntity
@@ -52,7 +51,7 @@ public class GlobalExceptionHandler {
         ApiErrorException apiErrorResponse
                 = ApiErrorException.builder()
                 .status(HttpStatus.NOT_FOUND.toString())
-                .timeStamp(Date.from(Instant.now()))
+                .timeStamp(LocalDateTime.now())
                 .errorMessage(exception.getMessage())
                 .build();
         return ResponseEntity
@@ -65,7 +64,7 @@ public class GlobalExceptionHandler {
         ApiErrorException apiErrorResponse
                 = ApiErrorException.builder()
                 .status(exception.getStatusCode().toString())
-                .timeStamp(Date.from(Instant.now()))
+                .timeStamp(LocalDateTime.now())
                 .errorMessage(exception.getFieldError().getDefaultMessage())
                 .build();
         return ResponseEntity.badRequest().body(apiErrorResponse);

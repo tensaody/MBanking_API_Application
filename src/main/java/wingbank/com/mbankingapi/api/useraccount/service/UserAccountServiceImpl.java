@@ -13,8 +13,7 @@ import wingbank.com.mbankingapi.api.useraccount.mapper.UserAccountMapStruct;
 import wingbank.com.mbankingapi.api.useraccount.repository.UserAccountRepository;
 import wingbank.com.mbankingapi.exception.UserAccountExceptions;
 
-import java.time.Instant;
-import java.util.Date;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -31,8 +30,8 @@ public class UserAccountServiceImpl implements UserAccountService{
     public UserAccountRespondDto createNewUserAccount(UserAccountCreateDtos userAccountCreateDtos) {
         UserAccount userAccount = new UserAccount();
         userAccount.setUuid(UUID.randomUUID().toString());
-        userAccount.setCreatedAt(Date.from(Instant.now()));
-        userAccount.setUpdatedAt(Date.from(Instant.now()));
+        userAccount.setCreatedAt(LocalDateTime.now());
+        userAccount.setUpdatedAt(LocalDateTime.now());
         userAccount.setIsDisabled(userAccountCreateDtos.isDisabled());
         String userUuid = userAccountCreateDtos.userUuid();
         User user = userRepository.findByUuid(userUuid).orElseThrow();
