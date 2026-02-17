@@ -1,14 +1,14 @@
-package wingbank.com.mbankingapi.api.user.web;
+package wingbank.com.mbankingapi.api.user.mapper;
 
 
 import org.mapstruct.BeanMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingTarget;
 import org.mapstruct.NullValuePropertyMappingStrategy;
-import wingbank.com.mbankingapi.api.authority.web.UpdateUserDto;
+import wingbank.com.mbankingapi.api.user.dto.UpdateUserDto;
 import wingbank.com.mbankingapi.api.user.User;
-
-import java.util.Optional;
+import wingbank.com.mbankingapi.api.user.dto.CreateUserDto;
+import wingbank.com.mbankingapi.api.user.dto.UserDto;
 
 @Mapper(componentModel = "spring")
 public interface UserMapper {

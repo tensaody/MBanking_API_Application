@@ -4,6 +4,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.time.LocalDateTime;
@@ -68,5 +69,17 @@ public class GlobalExceptionHandler {
                 .errorMessage(exception.getFieldError().getDefaultMessage())
                 .build();
         return ResponseEntity.badRequest().body(apiErrorResponse);
+    }
+    @ExceptionHandler(RuntimeException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ResponseEntity<ApiErrorException> handleAnyError(RuntimeException exception) {
+        ApiErrorException apiErrorResponse
+                = ApiErrorException.builder()
+                .status(HttpStatus.INTERNAL_SERVER_ERROR.toString())
+                .timeStamp(Date.from(Instant.now()))
+                .errorMessage(exception.getMessage())
+                .build();
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(apiErrorResponse);
     }
 }

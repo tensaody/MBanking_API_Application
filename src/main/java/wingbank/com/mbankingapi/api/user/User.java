@@ -24,10 +24,10 @@ public class User {
     private String email;
     private String password;
     private String phoneNumber;
-    private String oneSignalId;
+    //private String oneSignalId;
     private Boolean isStudent;
     private String studentCardNo;
-    private String verifiedCode;
+    //private String verifiedCode;
     private Boolean isVerified;
     private Boolean isDeleted;
 

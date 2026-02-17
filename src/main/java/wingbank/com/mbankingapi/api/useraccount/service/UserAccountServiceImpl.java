@@ -6,7 +6,7 @@ import wingbank.com.mbankingapi.api.accounts.Account;
 import wingbank.com.mbankingapi.api.accounts.UserAccount;
 import wingbank.com.mbankingapi.api.accounts.repository.AccountRepository;
 import wingbank.com.mbankingapi.api.user.User;
-import wingbank.com.mbankingapi.api.user.UserRepository;
+import wingbank.com.mbankingapi.api.user.repository.UserRepository;
 import wingbank.com.mbankingapi.api.useraccount.dto.UserAccountCreateDtos;
 import wingbank.com.mbankingapi.api.useraccount.dto.UserAccountRespondDto;
 import wingbank.com.mbankingapi.api.useraccount.mapper.UserAccountMapStruct;
